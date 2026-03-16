@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="hero">
+    <view class="title-decoration"></view>
+    <text class="title">成语接龙</text>
+    <text class="subtitle">和电脑比一比，看谁的成语储备更多！</text>
+  </view>
+
+  <view class="rules-card">
+    <text class="rules-title">游戏规则</text>
+    <view class="rule-item">
+      <text class="rule-num">1</text>
+      <text class="rule-text">电脑先出一个成语</text>
+    </view>
+    <view class="rule-item">
+      <text class="rule-num">2</text>
+      <text class="rule-text">你需要用上一个成语的最后一个字作为开头，说出一个新成语</text>
+    </view>
+    <view class="rule-item">
+      <text class="rule-num">3</text>
+      <text class="rule-text">接不上来的一方输！</text>
+    </view>
+  </view>
+
+  <view class="best-score" wx:if="{{bestScore > 0}}">
+    <text>最佳记录：{{bestScore}} 轮</text>
+  </view>
+
+  <button class="start-btn" bindtap="startGame">开始挑战</button>
+</view>

@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/game/game"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#C62828",
+    "navigationBarTitleText": "成语接龙",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF8E1"
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,91 @@
+<view class="container">
+  <!-- 顶部状态栏 -->
+  <view class="status-bar">
+    <view class="score-box">
+      <text class="score-label">得分</text>
+      <text class="score-value">{{score}}</text>
+    </view>
+    <view class="round-box">
+      <text class="round-label">第 {{round}} 轮</text>
+    </view>
+  </view>
+
+  <!-- 聊天记录区 -->
+  <scroll-view
+    class="chat-area"
+    scroll-y
+    scroll-into-view="{{scrollToId}}"
+    scroll-with-animation
+  >
+    <view class="chat-list">
+      <block wx:for="{{history}}" wx:key="index">
+        <!-- 电脑的消息 -->
+        <view class="chat-row computer" wx:if="{{item.from === 'computer'}}">
+          <view class="avatar computer-avatar">
+            <text>AI</text>
+          </view>
+          <view class="bubble computer-bubble">
+            <text class="bubble-word">{{item.word}}</text>
+            <text class="bubble-explanation">{{item.explanation}}</text>
+          </view>
+        </view>
+
+        <!-- 玩家的消息 -->
+        <view class="chat-row player" wx:if="{{item.from === 'player'}}">
+          <view class="bubble player-bubble">
+            <text class="bubble-word">{{item.word}}</text>
+            <text class="bubble-explanation">{{item.explanation}}</text>
+          </view>
+          <view class="avatar player-avatar">
+            <text>我</text>
+          </view>
+        </view>
+      </block>
+
+      <!-- 游戏结束提示 -->
+      <view class="game-over-msg" wx:if="{{isOver}}" id="game-over">
+        <text class="game-over-text" wx:if="{{playerWin}}">恭喜你赢了！电脑接不上来了</text>
+        <text class="game-over-text" wx:else>你输入的成语无法接龙，游戏结束</text>
+        <text class="final-score">最终得分：{{score}} 轮</text>
+      </view>
+
+      <view id="chat-bottom"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部输入区 -->
+  <view class="input-area" wx:if="{{!isOver}}">
+    <view class="hint-bar" wx:if="{{hintChar}}">
+      <text>请输入以 "<text class="hint-char">{{hintChar}}</text>" 开头的成语</text>
+    </view>
+    <view class="input-row">
+      <input
+        class="input-box"
+        placeholder="输入成语..."
+        value="{{inputValue}}"
+        bindinput="onInput"
+        bindconfirm="onSubmit"
+        confirm-type="send"
+        focus="{{inputFocus}}"
+      />
+      <button class="send-btn" bindtap="onSubmit">接龙</button>
+    </view>
+    <view class="action-row">
+      <button class="hint-btn" bindtap="onHint" size="mini">提示</button>
+      <button class="giveup-btn" bindtap="onGiveUp" size="mini">认输</button>
+    </view>
+  </view>
+
+  <!-- 游戏结束底部 -->
+  <view class="input-area" wx:if="{{isOver}}">
+    <view class="action-row end-actions">
+      <button class="restart-btn" bindtap="onRestart">再来一局</button>
+      <button class="back-btn" bindtap="onBack">返回首页</button>
+    </view>
+  </view>
+
+  <!-- 提示弹窗 -->
+  <view class="toast" wx:if="{{toastMsg}}">
+    <text>{{toastMsg}}</text>
+  </view>
+</view>
